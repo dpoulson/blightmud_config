@@ -41,6 +41,7 @@ register_gmcp_func("char.status", function (data)
     if data.level then state.char_data.level = data.level end
     if data.exp then state.char_data.exp = data.exp end
     if data.enl then state.char_data.enl = data.enl end
+    if data.tnl then state.char_data.tnl = data.tnl end
     render()
 end)
 
@@ -62,15 +63,18 @@ gmcp.on_ready(function ()
     end
 end)
 
+-- First clear triggers to avoid duplicates
+trigger.clear()
+
 -- Process Gags (Filters)
 for _, pattern in ipairs(filters) do
     -- Use .add to call the function inside the trigger table
-    trigger.add(pattern, function() end, { hide = true })
+    trigger.add(pattern, { gag = true }, function() end)
 end
 
 for _, entry in ipairs(highlights) do
     if entry.pattern and entry.color then
         -- Order: pattern, options, callback
-        trigger.add(entry.pattern, { color = entry.color }, function() end)
+        trigger.add(entry.pattern, { gag = false, color = entry.color }, function() end)
     end
 end

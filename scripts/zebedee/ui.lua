@@ -38,17 +38,18 @@ end
 function ui.render_status(char_data, current_room)
     local hp_pct = math.floor((char_data.hp / char_data.maxhp) * 100)
     local hp_bar = ui.make_bar(char_data.hp, char_data.maxhp, 30)
+    local mana_pct = math.floor((char_data.mana / char_data.maxmana) * 100)
     local mana_bar = ui.make_bar(char_data.mana, char_data.maxmana, 30)
     local xp_bar = ui.make_bar(char_data.exp, char_data.enl, 30)
 
     local spare_xp = char_data.exp - char_data.tnl
     
-    blight.status_line(1, string.format("HP:   %s %d/%d (%d%%)", hp_bar, char_data.hp, char_data.maxhp, hp_pct))
-    blight.status_line(2, string.format("SP:   %s %d/%d", mana_bar, char_data.mana, char_data.maxmana))
-    blight.status_line(3, string.format("XP:   %s %d/%d Level: %d (Spare: %d)", xp_bar, char_data.exp, char_data.enl, char_data.level, spare_xp))
+    blight.status_line(1, string.format("HP:  %s %d/%d (%d%%)", hp_bar, char_data.hp, char_data.maxhp, hp_pct))
+    blight.status_line(2, string.format("SP:  %s %d/%d (%d%%)", mana_bar, char_data.mana, char_data.maxmana, mana_pct))
+    blight.status_line(3, string.format("XP:  %s %d/%d Level: %d (Spare: %d)", xp_bar, char_data.exp, char_data.enl, char_data.level, spare_xp))
 
     local exits_str = ui.format_exits(current_room.exits)
-    blight.status_line(4, "\27[33mExits: " .. exits_str .. "\27[32m === \27[36mRoom: " .. current_room.name .. "\27[0m")
+    blight.status_line(4, "\27[33mExits: " .. exits_str .. "\27[32m ===== \27[36mRoom: " .. current_room.name .. "\27[0m")
 end
 
 return ui
