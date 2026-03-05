@@ -1,0 +1,15 @@
+{
+    "mouse_enabled": false,
+    "echo_input": true,
+    "confirm_quit": true,
+    "scroll_lock": true,
+    "tts_enabled": true,
+    "save_history": false,
+    "hide_topbar": false,
+    "reader_mode": false,
+    "scroll_split": true,
+    "command_search": false,
+    "logging_enabled": false,
+    "smart_history": false,
+    "keepalive_enabled": true,
+}

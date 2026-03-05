@@ -1,0 +1,14 @@
+{
+    "zeb": (
+        host: "zebedee-mud.org",
+        port: 7000,
+        tls: false,
+        verify_cert: false,
+    ),
+    "local": (
+        host: "192.168.6.50",
+        port: 4242,
+        tls: false,
+        verify_cert: false,
+    ),
+}
