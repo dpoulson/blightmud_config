@@ -1,8 +1,14 @@
+package.loaded["highlights"] = nil
+package.loaded["filters"] = nil
+package.loaded["triggers"] = nil
+
 local state = require("data")
 local ui = require("ui")
 local mapping = require("mapping")
+local colours = require("colours")
 local filters = require("filters")
 local highlights = require("highlights")
+local custom_triggers = require("triggers")
 
 blight.status_height(5)
 gmcp_subscribers = {}
@@ -74,7 +80,17 @@ end
 
 for _, entry in ipairs(highlights) do
     if entry.pattern and entry.color then
-        -- Order: pattern, options, callback
-        trigger.add(entry.pattern, { gag = false, color = entry.color }, function() end)
+        trigger.add(entry.pattern, { regex = true }, function(m, line)
+            local original = line:line()
+            local colour_code = colours[entry.color] or ""
+            
+            -- Wrap the original text in the ANSI code and reset it
+            local new_text = colour_code .. line:line() .. colours["C_RESET"]
+            
+            -- Replace the entire line with the coloured version
+            line:replace(new_text)
+        end)
     end
 end
+
+custom_triggers.register()
