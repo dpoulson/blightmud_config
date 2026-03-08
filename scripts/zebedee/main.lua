@@ -1,6 +1,7 @@
 package.loaded["highlights"] = nil
 package.loaded["filters"] = nil
 package.loaded["triggers"] = nil
+package.loaded["mapping"] = nil
 
 local state = require("data")
 local ui = require("ui")
@@ -23,16 +24,27 @@ function register_gmcp_func(event, callback)
 end
 
 -- Subscriptions
-register_gmcp_func("room.info", function (data)
-    mapping.update_map_from_gmcp(data)
+register_gmcp_func("Room.Info", function (data)
     if data.name then state.current_room.name = data.name end
     if data.exits then state.current_room.exits = data.exits end
+    if data.area then state.current_room.area = data.area end
+    if data.coords then state.current_room.coords = data.coords end 
+    if data.num then state.current_room.num = data.num end
+    mapping.update_map_from_gmcp(data)
+    mapping.save()
     render()
 end)
 
-register_gmcp_func("char.vitals", function (data)
+register_gmcp_func("Char.Vitals", function (data)
     if data.hp then state.char_data.hp = data.hp end
-    if data.mana then state.char_data.mana = data.mana end
+    if data.fp then state.char_data.mana = data.fp end
+    render()
+end)
+
+register_gmcp_func("char.base", function (data)
+    if data.name then state.char_data.name = data.name end
+    if data.race then state.char_data.race = data.race end
+    if data.class then state.char_data.class = data.class end
     render()
 end)
 
@@ -94,3 +106,23 @@ for _, entry in ipairs(highlights) do
 end
 
 custom_triggers.register()
+
+alias.add("mapstat", function()
+    local data = mapping.get_current_data()
+    local name = mapping.get_area_name()
+
+    if not data then
+        blight.output("Mapstat: No area data currently loaded.")
+        return
+    end
+
+    local count = 0
+    for _ in pairs(data) do 
+        count = count + 1 
+    end
+    
+    blight.output("--- Area: " .. name .. " ---")
+    blight.output("Rooms mapped in this file: " .. count)
+end)
+
+-- alias.add("m", function() mapping.draw_text_map(state.current_room.num) end)

@@ -43,7 +43,8 @@ function ui.render_status(char_data, current_room)
     local xp_bar = ui.make_bar(char_data.exp, char_data.enl, 30)
 
     local spare_xp = char_data.exp - char_data.tnl
-    
+
+    blight.status_line(0, string.format("[ %s - %s %s ]", char_data.name, char_data.race, char_data.class))
     blight.status_line(1, string.format("HP:  %s %d/%d (%d%%)", hp_bar, char_data.hp, char_data.maxhp, hp_pct))
     blight.status_line(2, string.format("SP:  %s %d/%d (%d%%)", mana_bar, char_data.mana, char_data.maxmana, mana_pct))
     blight.status_line(3, string.format("XP:  %s %d/%d Level: %d (Spare: %d)", xp_bar, char_data.exp, char_data.enl, char_data.level, spare_xp))

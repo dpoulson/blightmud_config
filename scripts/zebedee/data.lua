@@ -6,11 +6,16 @@ data.char_data = {
     moves = 0, maxmoves = 1,
     level = 0, tnl = 0,
     exp = 0, enl = 0,
+    class = "", name = "",
+    race = ""
 }
 
 data.current_room = {
     name = "Unknown",
-    exits = {}
+    exits = {},
+    area = "",
+    coords = "",
+    num = 0
 }
 
 return data
